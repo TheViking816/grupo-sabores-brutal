@@ -197,7 +197,7 @@ function App() {
     <div className="site-shell">
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Grupo Sabores Brutal">
-          <img className="brand-logo" src="/brand/grupo-sabores-brutal-logo-cropped.png" alt="Grupo Sabores Brutal" />
+          <img className="brand-logo" src="/brand/grupo-sabores-brutal-logo-final.png" alt="Grupo Sabores Brutal" />
         </a>
 
         <button className="menu-button" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu">
@@ -331,7 +331,7 @@ function App() {
 
             <article className="venue-card upcoming">
               <div className="ke-mark">
-                <img src="/venues/ke-brutal-logo.jpeg" alt="Ke Brutal" />
+                <img src="/venues/ke-brutal-logo.png" alt="Ke Brutal" />
               </div>
               <div className="venue-body">
                 <div className="venue-logo-row">

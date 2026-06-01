@@ -30,7 +30,7 @@
 }
 
 .brand-logo {
-  width: clamp(150px, 17vw, 230px);
+  width: clamp(165px, 20vw, 260px);
   height: 58px;
   object-fit: contain;
   object-position: left center;
@@ -521,11 +521,9 @@
 }
 
 .ke-mark img {
-  width: min(100%, 330px);
-  aspect-ratio: 1;
-  border-radius: 8px;
-  object-fit: cover;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.42);
+  width: min(100%, 470px);
+  max-height: 260px;
+  object-fit: contain;
 }
 
 .growth-section {
@@ -807,7 +805,8 @@
   }
 
   .ke-mark img {
-    width: min(76%, 250px);
+    width: min(88%, 330px);
+    max-height: 190px;
   }
 
   .contact-section,
@@ -831,7 +830,7 @@
 
 @media (max-width: 480px) {
   .brand-logo {
-    width: 132px;
+    width: 148px;
     height: 46px;
   }
 
