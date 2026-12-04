@@ -256,7 +256,7 @@
 
 .stats-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border-block: 1px solid rgba(25, 22, 18, 0.12);
   background: #11100e;
   color: #fff;
@@ -436,16 +436,10 @@
 }
 
 .venue-logo-row span,
-.opening-label {
+.venue-delivery > span {
   color: var(--muted);
   font-size: 13px;
   font-weight: 900;
-  text-transform: uppercase;
-}
-
-.venue-card strong {
-  color: var(--red);
-  font-size: 15px;
   text-transform: uppercase;
 }
 
@@ -491,39 +485,12 @@
   transform: translateY(-1px);
 }
 
-.upcoming {
-  grid-template-columns: 0.78fr 1fr;
-  color: #fff;
-  background: #12110f;
-}
-
-.upcoming .venue-body {
-  justify-content: center;
-}
-
-.upcoming h3,
-.upcoming p,
-.upcoming .venue-meta li {
-  color: #fff;
-}
-
-.upcoming p,
-.upcoming .venue-meta li {
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.ke-mark {
+.venue-delivery {
   display: grid;
-  min-height: 430px;
-  place-items: center;
-  padding: clamp(22px, 4vw, 42px);
-  background: #070604;
-}
-
-.ke-mark img {
-  width: min(100%, 470px);
-  max-height: 260px;
-  object-fit: contain;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(25, 22, 18, 0.13);
 }
 
 .growth-section {
@@ -769,8 +736,7 @@
   }
 
   .venue-card,
-  .venue-card.has-contain-image,
-  .upcoming {
+  .venue-card.has-contain-image {
     display: flex;
     flex-direction: column;
     grid-template-columns: 1fr;
@@ -797,16 +763,6 @@
     max-height: none;
     object-fit: cover;
     object-position: center;
-  }
-
-  .ke-mark {
-    height: 260px;
-    min-height: 260px;
-  }
-
-  .ke-mark img {
-    width: min(88%, 330px);
-    max-height: 190px;
   }
 
   .contact-section,

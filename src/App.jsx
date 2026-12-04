@@ -17,6 +17,10 @@ import './App.css'
 const venues = [
   {
     id: 'brutal-soul',
+    delivery: {
+      'Glovo': 'https://glovoapp.com/es/es/valencia/stores/brutal-soul-valencia',
+      'Uber Eats': 'https://www.ubereats.com/es/store/brutal-soul/3wrR7nmNUaGKIr7L2YAhZw',
+    },
     name: 'Brutal Soul',
     type: { es: 'Almuerzos, tapas creativas y cocina urbana', en: 'Brunch, creative tapas and urban food' },
     description: {
@@ -36,6 +40,10 @@ const venues = [
   },
   {
     id: 'brutal-5',
+    delivery: {
+      'Glovo': 'https://glovoapp.com/es/es/valencia/stores/brutal-5-estrellas-valencia',
+      'Just Eat': 'https://www.just-eat.es/restaurants-brutal-5-estrellas-valencia/menu',
+    },
     name: 'Brutal 5 Estrellas',
     type: { es: 'La esencia de siempre, renovada', en: 'The classic essence, renewed' },
     description: {
@@ -92,6 +100,31 @@ const venues = [
     imageFit: 'contain',
     color: '#234d9b',
   },
+  {
+    id: 'ke-brutal',
+    name: 'Ke Brutal',
+    type: { es: 'Kebabs de autor, burgers y brasa', en: 'Signature kebabs, burgers and charcoal grilling' },
+    description: {
+      es: 'En Campanar, Ke Brutal sirve kebabs de autor, hamburguesas a la brasa y tapas para compartir.',
+      en: 'In Campanar, Ke Brutal serves signature kebabs, charcoal-grilled burgers and tapas to share.',
+    },
+    address: 'Plaça de la Policia Local, esquina con Carrer de Guadassuar, 46015 València',
+    phone: '+34 961 311 108',
+    website: 'https://kebrutal.es/',
+    menu: 'https://kebrutal.es/carta/',
+    groupMenu: 'https://kebrutal.es/menu-grupos/',
+    instagram: 'https://www.instagram.com/ke.brutal/',
+    delivery: {
+      Glovo: 'https://glovoapp.com/es/es/valencia/stores/ke-brutal-valencia',
+      'Uber Eats': 'https://www.ubereats.com/es/store/ke-brutal/ThTtX_FQTUKngof0ZfCPHQ',
+      'Just Eat': 'https://www.just-eat.es/restaurants-ke-brutal-valencia/menu',
+    },
+    logo: '/venues/ke-brutal-logo.png',
+    logoWide: true,
+    image: '/venues/ke-brutal-food.webp',
+    imageFit: 'contain',
+    color: '#b7a261',
+  },
 ]
 
 const copy = {
@@ -104,8 +137,7 @@ const copy = {
     ctaVenues: 'Ver locales',
     ctaContact: 'Contacto corporativo',
     stats: [
-      ['4', 'locales activos'],
-      ['1', 'próxima apertura'],
+      [venues.length, 'locales activos'],
       ['Valencia', 'territorio de origen'],
     ],
     introEyebrow: 'La idea',
@@ -121,18 +153,15 @@ const copy = {
     venuesTitle: 'Cinco conceptos, una misma energía.',
     visitWeb: 'Web',
     reserve: 'Reservar',
+    menu: 'Carta',
+    groupMenu: 'Menús de grupo',
+    orderDelivery: 'Pedir a domicilio',
     instagram: 'Instagram',
-    opening: 'Próxima apertura',
-    keTitle: 'Ke Brutal',
-    keType: 'Kebabs de autor, tapas originales y cocina de calidad',
-    keText:
-      'El próximo concepto del grupo aterriza en Vall de la Ballestera con una lectura más gastronómica del kebab: producto cuidado, recetas propias, tapas con intención y una experiencia lejos de la comida rápida convencional.',
-    keAddress: 'C/ Vall de la Ballestera, 40 bajo, Valencia',
     growthEyebrow: 'Visión',
     growthTitle: 'Un grupo con base real y capacidad de crecer.',
     growthText:
       'La propuesta combina locales en funcionamiento, marcas con personalidad y una narrativa común que permite presentar el conjunto con más fuerza ante clientes, colaboradores e inversores.',
-    growthItems: ['Portfolio multimarca', 'Conceptos replicables', 'Presencia local consolidada', 'Nueva apertura en desarrollo'],
+    growthItems: ['Portfolio multimarca', 'Conceptos replicables', 'Presencia local consolidada'],
     contactTitle: 'Contacto corporativo',
     contactText:
       'Para propuestas de colaboración, expansión, prensa o información del grupo.',
@@ -149,8 +178,7 @@ const copy = {
     ctaVenues: 'Explore venues',
     ctaContact: 'Corporate contact',
     stats: [
-      ['4', 'active venues'],
-      ['1', 'opening soon'],
+      [venues.length, 'active venues'],
       ['Valencia', 'home market'],
     ],
     introEyebrow: 'The idea',
@@ -166,18 +194,15 @@ const copy = {
     venuesTitle: 'Five concepts, one shared energy.',
     visitWeb: 'Website',
     reserve: 'Book',
+    menu: 'Menu',
+    groupMenu: 'Group menus',
+    orderDelivery: 'Order delivery',
     instagram: 'Instagram',
-    opening: 'Opening soon',
-    keTitle: 'Ke Brutal',
-    keType: 'Signature kebabs, original tapas and quality food',
-    keText:
-      'The group’s next concept lands in Vall de la Ballestera with a more gastronomic view of kebab: curated product, original recipes, tapas with intention and an experience far from conventional fast food.',
-    keAddress: 'C/ Vall de la Ballestera, 40 bajo, Valencia',
     growthEyebrow: 'Vision',
     growthTitle: 'A group with a real base and room to grow.',
     growthText:
       'The proposal combines operating venues, brands with personality and a shared narrative that gives the whole group more strength for customers, partners and investors.',
-    growthItems: ['Multi-brand portfolio', 'Replicable concepts', 'Established local presence', 'New opening in development'],
+    growthItems: ['Multi-brand portfolio', 'Replicable concepts', 'Established local presence'],
     contactTitle: 'Corporate contact',
     contactText: 'For partnership, expansion, press or group information.',
     deliveryTitle: 'Also available for delivery',
@@ -309,7 +334,7 @@ function App() {
                   <ul className="venue-meta">
                     <li><MapPin size={16} />{venue.address}</li>
                     {venue.phone && <li><Phone size={16} />{venue.phone}</li>}
-                    <li><Mail size={16} />{venue.email}</li>
+                    {venue.email && <li><Mail size={16} />{venue.email}</li>}
                   </ul>
                   <div className="venue-links">
                     <a href={venue.website} target="_blank" rel="noreferrer">
@@ -320,31 +345,39 @@ function App() {
                       <ArrowUpRight size={17} />
                       {t.reserve}
                     </a>
+                    {venue.menu && (
+                      <a href={venue.menu} target="_blank" rel="noreferrer">{t.menu}</a>
+                    )}
+                    {venue.groupMenu && (
+                      <a href={venue.groupMenu} target="_blank" rel="noreferrer">{t.groupMenu}</a>
+                    )}
                     <a href={venue.instagram} target="_blank" rel="noreferrer">
                       <Camera size={17} />
                       {t.instagram}
                     </a>
                   </div>
+                  {venue.delivery && (
+                    <div className="venue-delivery">
+                      <span>{t.orderDelivery}</span>
+                      <div className="venue-links">
+                        {Object.entries(venue.delivery).map(([platform, url]) => (
+                          <a
+                            key={platform}
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${t.orderDelivery} · ${venue.name} · ${platform}`}
+                          >
+                            {platform}
+                            <ArrowUpRight size={15} />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </article>
             ))}
-
-            <article className="venue-card upcoming">
-              <div className="ke-mark">
-                <img src="/venues/ke-brutal-logo.png" alt="Ke Brutal" />
-              </div>
-              <div className="venue-body">
-                <div className="venue-logo-row">
-                  <span className="opening-label">{t.opening}</span>
-                </div>
-                <h3>{t.keTitle}</h3>
-                <strong>{t.keType}</strong>
-                <p>{t.keText}</p>
-                <ul className="venue-meta">
-                  <li><MapPin size={16} />{t.keAddress}</li>
-                </ul>
-              </div>
-            </article>
           </div>
         </section>
 
