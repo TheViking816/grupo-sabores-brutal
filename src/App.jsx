@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowUpRight,
   Building2,
@@ -18,8 +18,9 @@ const venues = [
   {
     id: 'brutal-soul',
     delivery: {
-      'Glovo': 'https://glovoapp.com/es/es/valencia/stores/brutal-soul-valencia',
+      Glovo: 'https://kaspi.glovoapp.com/es/es/valencia/stores/brutal-soul-valencia',
       'Uber Eats': 'https://www.ubereats.com/es/store/brutal-soul/3wrR7nmNUaGKIr7L2YAhZw',
+      'Just Eat': 'https://www.just-eat.es/restaurants-brutal-soul-valencia/menu',
     },
     name: 'Brutal Soul',
     type: { es: 'Almuerzos, tapas creativas y cocina urbana', en: 'Brunch, creative tapas and urban food' },
@@ -41,7 +42,8 @@ const venues = [
   {
     id: 'brutal-5',
     delivery: {
-      'Glovo': 'https://glovoapp.com/es/es/valencia/stores/brutal-5-estrellas-valencia',
+      Glovo: 'https://kaspi.glovoapp.com/es/es/valencia/stores/brutal-5-estrellas-valencia',
+      'Uber Eats': 'https://www.ubereats.com/es/store/brutal5estrellas-c-de-la-vall-de-ballestera-43/t7cxhE0gSwq_kJg1-M1pUA',
       'Just Eat': 'https://www.just-eat.es/restaurants-brutal-5-estrellas-valencia/menu',
     },
     name: 'Brutal 5 Estrellas',
@@ -115,7 +117,7 @@ const venues = [
     groupMenu: 'https://kebrutal.es/menu-grupos/',
     instagram: 'https://www.instagram.com/ke.brutal/',
     delivery: {
-      Glovo: 'https://glovoapp.com/es/es/valencia/stores/ke-brutal-valencia',
+      Glovo: 'https://kaspi.glovoapp.com/es/es/valencia/stores/ke-brutal-valencia',
       'Uber Eats': 'https://www.ubereats.com/es/store/ke-brutal/ThTtX_FQTUKngof0ZfCPHQ',
       'Just Eat': 'https://www.just-eat.es/restaurants-ke-brutal-valencia/menu',
     },
@@ -216,7 +218,6 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const t = copy[language]
 
-  const featured = useMemo(() => venues.slice(0, 4), [])
 
   return (
     <div className="site-shell">
@@ -264,7 +265,7 @@ function App() {
           </div>
 
           <div className="hero-visual" aria-label="Locales del grupo">
-            {featured.map((venue) => (
+            {venues.map((venue) => (
               <article className="hero-tile" key={venue.id} style={{ '--accent-color': venue.color }}>
                 <img src={venue.image} alt="" />
                 <div>
